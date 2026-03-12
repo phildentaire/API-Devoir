@@ -2,7 +2,7 @@
 
 Application web de gestion des réservations de catways du Port de Plaisance Russell.
 
-## 🚀 Installation
+## 🚀 Installation:
 
 ```bash
 # Cloner le dépôt
@@ -25,7 +25,7 @@ npm start
 npm run dev
 ```
 
-## ⚙️ Variables d'environnement (.env)
+## ⚙️ Variables d'environnement (.env):
 
 ```
 PORT=3000
@@ -35,13 +35,13 @@ SESSION_SECRET=votre_secret_session_tres_long_et_securise
 NODE_ENV=development
 ```
 
-## 👤 Compte de démonstration
+## 👤 Compte de démonstration:
 
 Après le seed :
 - **Email** : admin@port-russell.fr
 - **Mot de passe** : Admin123!
 
-## 📋 Routes disponibles
+## 📋 Routes disponibles:
 
 ### Authentification
 | Méthode | Route | Description |
@@ -88,18 +88,20 @@ Après le seed :
 - **Template engine** : EJS
 - **Sécurité** : bcryptjs (hash des mots de passe)
 
-## 📦 Importer les données manuellement (MongoDB)
+## 📦 Importer les données manuellement (MongoDB):
 
 ```bash
 mongoimport --jsonArray --db port-russell --collection catways --file catways.json
 mongoimport --jsonArray --db port-russell --collection reservations --file reservations.json
 ```
 
-## 🌐 Déploiement (Render)
+## 🌐 Déploiement (Render):
 
 1. Créer un compte sur [render.com](https://render.com)
 2. Nouveau "Web Service" → connecter le dépôt GitHub
 3. **Build Command** : `npm install`
 4. **Start Command** : `node server.js`
-5. Ajouter les variables d'environnement dans le dashboard Render
-6. Utiliser MongoDB Atlas pour la base de données en production
+5. Ajouter les variables d'environnement dans le dashboard Render.
+6. Utiliser MongoDB Atlas pour la base de données en production.
+
+## Infos: Je ne fais que deux commits car je ne souhaitais pas en faire beaucoup. Par conséquent j'ai d'abord fait l'entièreté de l'API puis fait un permier commit.Ensuite je fais un second commit où je modifie certianes choses après réflexion (même si c'est d'odre ésthétique.) ##
