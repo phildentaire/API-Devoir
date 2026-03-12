@@ -104,4 +104,6 @@ mongoimport --jsonArray --db port-russell --collection reservations --file reser
 5. Ajouter les variables d'environnement dans le dashboard Render.
 6. Utiliser MongoDB Atlas pour la base de données en production.
 
-## Infos: Je ne fais que deux commits car je ne souhaitais pas en faire beaucoup. Par conséquent j'ai d'abord fait l'entièreté de l'API puis fait un permier commit.Ensuite je fais un second commit où je modifie certianes choses après réflexion (même si c'est d'odre ésthétique.) ##
+## Infos: Je ne fais que deux commits car je ne souhaitais pas en faire beaucoup( il se peut qu'il y en ait un troisième car je pense toujours a rajouter des choses). Par conséquent j'ai d'abord fait l'entièreté de l'API puis fait un permier commit.Ensuite je fais un second commit où je modifie certaines choses après réflexion (même si c'est d'odre ésthétique.) ##
+
+(Du CSS a été ajouté par moi-même pour le rendu graphique de l'appli.)*

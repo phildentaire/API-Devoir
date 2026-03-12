@@ -3,7 +3,7 @@ const router = express.Router();
 const Catway = require('../models/Catway');
 const { requireAuth } = require('../middleware/auth');
 
-//get/catways - Liste tous les catways
+//get/catways - liste tous les catways
 router.get('/', requireAuth, async (req, res) => {
   try {
     const catways = await Catway.find().sort({ catwayNumber: 1 });
@@ -16,12 +16,12 @@ router.get('/', requireAuth, async (req, res) => {
   }
 });
 
-//get/catways/new - Formulaire création
+//get/catways/new - formulaire création
 router.get('/new', requireAuth, (req, res) => {
   res.render('catways/new', { title: 'Nouveau catway' });
 });
 
-//get/catways/:id - Détails d'un catway
+//get/catways/:id - détails d'un catway
 router.get('/:id', requireAuth, async (req, res) => {
   try {
     const catway = await Catway.findOne({ catwayNumber: req.params.id });
@@ -41,7 +41,7 @@ router.get('/:id', requireAuth, async (req, res) => {
   }
 });
 
-//post/catways - Créer un catway
+//post/catways - créer un catway
 router.post('/', requireAuth, async (req, res) => {
   const { catwayNumber, catwayType, catwayState } = req.body;
   try {
@@ -61,7 +61,7 @@ router.post('/', requireAuth, async (req, res) => {
   }
 });
 
-//get/catways/:id/edit - Formulaire édition
+//get/catways/:id/edit - formulaire édition
 router.get('/:id/edit', requireAuth, async (req, res) => {
   try {
     const catway = await Catway.findOne({ catwayNumber: req.params.id });
@@ -76,7 +76,7 @@ router.get('/:id/edit', requireAuth, async (req, res) => {
   }
 });
 
-//put/catways/:id - Modifier l'état d'un catway (numéro et type non modifiables)
+//put/catways/:id - modifier l'état d'un catway (numéro et type non modifiables)
 router.put('/:id', requireAuth, async (req, res) => {
   const { catwayState } = req.body;
   try {
@@ -106,7 +106,7 @@ router.put('/:id', requireAuth, async (req, res) => {
   }
 });
 
-//delete/catways/:id - Supprimer un catway
+//delete/catways/:id - supprimer un catway
 router.delete('/:id', requireAuth, async (req, res) => {
   try {
     await Catway.findOneAndDelete({ catwayNumber: req.params.id });
