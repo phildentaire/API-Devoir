@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h1>Nouvelle réservation — Catway #<%= catwayId %></h1>
+  <a href="/catways/<%= catwayId %>/reservations" class="btn btn-secondary">← Retour</a>
+</div>
+
+<div class="form-card">
+  <form action="/catways/<%= catwayId %>/reservations" method="POST" class="form">
+    <div class="form-group">
+      <label for="clientName">Nom du client</label>
+      <input type="text" id="clientName" name="clientName" required />
+    </div>
+    <div class="form-group">
+      <label for="boatName">Nom du bateau</label>
+      <input type="text" id="boatName" name="boatName" required />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="startDate">Date de début</label>
+        <input type="date" id="startDate" name="startDate" required />
+      </div>
+      <div class="form-group">
+        <label for="endDate">Date de fin</label>
+        <input type="date" id="endDate" name="endDate" required />
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Créer la réservation</button>
+      <a href="/catways/<%= catwayId %>/reservations" class="btn btn-secondary">Annuler</a>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

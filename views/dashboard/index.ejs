@@ -1,0 +1,74 @@
+<%- include('../partials/header') %>
+
+<div class="dashboard">
+  <div class="dashboard-header">
+    <div>
+      <h1>Tableau de bord</h1>
+      <p class="dashboard-date">📅 <%= today.toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) %></p>
+    </div>
+    <div class="user-info">
+      <div class="user-avatar">👤</div>
+      <div>
+        <strong><%= user.username %></strong>
+        <span><%= user.email %></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <a href="/catways" class="stat-card">
+      <div class="stat-icon">⚓</div>
+      <div class="stat-label">Catways</div>
+    </a>
+    <a href="/users" class="stat-card">
+      <div class="stat-icon">👥</div>
+      <div class="stat-label">Utilisateurs</div>
+    </a>
+    <a href="/docs" class="stat-card">
+      <div class="stat-icon">📚</div>
+      <div class="stat-label">Documentation</div>
+    </a>
+    <a href="/logout" class="stat-card stat-logout">
+      <div class="stat-icon">🚪</div>
+      <div class="stat-label">Déconnexion</div>
+    </a>
+  </div>
+
+  <section class="current-reservations">
+    <h2>📋 Réservations en cours</h2>
+    <% if (reservations.length === 0) { %>
+      <p class="empty-state">Aucune réservation en cours actuellement.</p>
+    <% } else { %>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Catway #</th>
+            <th>Client</th>
+            <th>Bateau</th>
+            <th>Début</th>
+            <th>Fin</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% reservations.forEach(r => { %>
+          <tr>
+            <td><span class="badge">#<%= r.catwayNumber %></span></td>
+            <td><%= r.clientName %></td>
+            <td>🚢 <%= r.boatName %></td>
+            <td><%= new Date(r.startDate).toLocaleDateString('fr-FR') %></td>
+            <td><%= new Date(r.endDate).toLocaleDateString('fr-FR') %></td>
+            <td>
+              <a href="/catways/<%= r.catwayNumber %>/reservations/<%= r._id %>" class="btn btn-sm btn-secondary">Détails</a>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } %>
+  </section>
+</div>
+
+<%- include('../partials/footer') %>

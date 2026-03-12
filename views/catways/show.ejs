@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h1>Catway #<%= catway.catwayNumber %></h1>
+  <a href="/catways" class="btn btn-secondary">← Retour</a>
+</div>
+
+<div class="detail-card">
+  <div class="detail-row">
+    <span class="detail-label">Numéro</span>
+    <span class="detail-value">#<%= catway.catwayNumber %></span>
+  </div>
+  <div class="detail-row">
+    <span class="detail-label">Type</span>
+    <span class="detail-value"><span class="tag tag-<%= catway.catwayType %>"><%= catway.catwayType %></span></span>
+  </div>
+  <div class="detail-row">
+    <span class="detail-label">État</span>
+    <span class="detail-value"><%= catway.catwayState %></span>
+  </div>
+  <div class="detail-row">
+    <span class="detail-label">Créé le</span>
+    <span class="detail-value"><%= new Date(catway.createdAt).toLocaleDateString('fr-FR') %></span>
+  </div>
+</div>
+
+<div class="detail-actions">
+  <a href="/catways/<%= catway.catwayNumber %>/edit" class="btn btn-warning">Modifier l'état</a>
+  <a href="/catways/<%= catway.catwayNumber %>/reservations" class="btn btn-info">Voir les réservations</a>
+  <form action="/catways/<%= catway.catwayNumber %>?_method=DELETE" method="POST" style="display:inline"
+    onsubmit="return confirm('Supprimer ce catway ?')">
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

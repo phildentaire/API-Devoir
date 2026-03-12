@@ -1,0 +1,141 @@
+<%- include('partials/header') %>
+
+<div class="docs-container">
+  <h1>📚 Documentation API — Port Russell</h1>
+  <p class="docs-intro">API REST privée pour la gestion du Port de Plaisance Russell.</p>
+
+  <div class="docs-auth">
+    <h2>🔐 Authentification</h2>
+    <p>L'API utilise des sessions (interface web) et des tokens JWT (accès API direct).</p>
+    <div class="endpoint">
+      <span class="method post">POST</span>
+      <code>/login</code>
+      <p>Corps : <code>{ "email": "...", "password": "..." }</code></p>
+    </div>
+    <div class="endpoint">
+      <span class="method get">GET</span>
+      <code>/logout</code>
+    </div>
+  </div>
+
+  <div class="docs-section">
+    <h2>⚓ Catways</h2>
+    <div class="endpoint">
+      <span class="method get">GET</span>
+      <code>/catways</code>
+      <p>Retourne la liste de tous les catways.</p>
+    </div>
+    <div class="endpoint">
+      <span class="method get">GET</span>
+      <code>/catways/:id</code>
+      <p>Retourne les détails d'un catway par son numéro.</p>
+    </div>
+    <div class="endpoint">
+      <span class="method post">POST</span>
+      <code>/catways</code>
+      <p>Crée un nouveau catway. Corps : <code>{ catwayNumber, catwayType, catwayState }</code></p>
+    </div>
+    <div class="endpoint">
+      <span class="method put">PUT</span>
+      <code>/catways/:id</code>
+      <p>Met à jour l'état d'un catway. Corps : <code>{ catwayState }</code> (numéro et type non modifiables)</p>
+    </div>
+    <div class="endpoint">
+      <span class="method delete">DELETE</span>
+      <code>/catways/:id</code>
+      <p>Supprime un catway.</p>
+    </div>
+  </div>
+
+  <div class="docs-section">
+    <h2>📅 Réservations</h2>
+    <div class="endpoint">
+      <span class="method get">GET</span>
+      <code>/catways/:id/reservations</code>
+      <p>Liste toutes les réservations d'un catway.</p>
+    </div>
+    <div class="endpoint">
+      <span class="method get">GET</span>
+      <code>/catways/:id/reservations/:idReservation</code>
+      <p>Détails d'une réservation spécifique.</p>
+    </div>
+    <div class="endpoint">
+      <span class="method post">POST</span>
+      <code>/catways/:id/reservations</code>
+      <p>Crée une réservation. Corps : <code>{ clientName, boatName, startDate, endDate }</code></p>
+    </div>
+    <div class="endpoint">
+      <span class="method put">PUT</span>
+      <code>/catways/:id/reservations/:idReservation</code>
+      <p>Modifie une réservation.</p>
+    </div>
+    <div class="endpoint">
+      <span class="method delete">DELETE</span>
+      <code>/catways/:id/reservations/:idReservation</code>
+      <p>Supprime une réservation.</p>
+    </div>
+  </div>
+
+  <div class="docs-section">
+    <h2>👥 Utilisateurs</h2>
+    <div class="endpoint">
+      <span class="method get">GET</span>
+      <code>/users</code>
+      <p>Liste tous les utilisateurs.</p>
+    </div>
+    <div class="endpoint">
+      <span class="method get">GET</span>
+      <code>/users/:email</code>
+      <p>Détails d'un utilisateur par son email.</p>
+    </div>
+    <div class="endpoint">
+      <span class="method post">POST</span>
+      <code>/users</code>
+      <p>Crée un utilisateur. Corps : <code>{ username, email, password }</code></p>
+    </div>
+    <div class="endpoint">
+      <span class="method put">PUT</span>
+      <code>/users/:email</code>
+      <p>Modifie un utilisateur.</p>
+    </div>
+    <div class="endpoint">
+      <span class="method delete">DELETE</span>
+      <code>/users/:email</code>
+      <p>Supprime un utilisateur.</p>
+    </div>
+  </div>
+
+  <div class="docs-section">
+    <h2>📦 Modèles de données</h2>
+    <div class="models-grid">
+      <div class="model-card">
+        <h3>Catway</h3>
+        <pre><code>{
+  catwayNumber: Number (unique),
+  catwayType: "long" | "short",
+  catwayState: String
+}</code></pre>
+      </div>
+      <div class="model-card">
+        <h3>Réservation</h3>
+        <pre><code>{
+  catwayNumber: Number,
+  clientName: String,
+  boatName: String,
+  startDate: Date,
+  endDate: Date
+}</code></pre>
+      </div>
+      <div class="model-card">
+        <h3>Utilisateur</h3>
+        <pre><code>{
+  username: String,
+  email: String (unique),
+  password: String (hashé)
+}</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

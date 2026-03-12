@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h1>Utilisateur</h1>
+  <a href="/users" class="btn btn-secondary">← Retour</a>
+</div>
+
+<div class="detail-card">
+  <div class="detail-row">
+    <span class="detail-label">Nom</span>
+    <span class="detail-value"><%= user.username %></span>
+  </div>
+  <div class="detail-row">
+    <span class="detail-label">Email</span>
+    <span class="detail-value"><%= user.email %></span>
+  </div>
+  <div class="detail-row">
+    <span class="detail-label">Créé le</span>
+    <span class="detail-value"><%= new Date(user.createdAt).toLocaleDateString('fr-FR') %></span>
+  </div>
+</div>
+
+<div class="detail-actions">
+  <a href="/users/<%= user.email %>/edit" class="btn btn-warning">Modifier</a>
+  <form action="/users/<%= user.email %>?_method=DELETE" method="POST" style="display:inline"
+    onsubmit="return confirm('Supprimer cet utilisateur ?')">
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

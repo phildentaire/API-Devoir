@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h1>Détails de la réservation</h1>
+  <a href="/catways/<%= catwayId %>/reservations" class="btn btn-secondary">← Retour</a>
+</div>
+
+<div class="detail-card">
+  <div class="detail-row">
+    <span class="detail-label">Catway</span>
+    <span class="detail-value"><span class="badge">#<%= reservation.catwayNumber %></span></span>
+  </div>
+  <div class="detail-row">
+    <span class="detail-label">Client</span>
+    <span class="detail-value"><%= reservation.clientName %></span>
+  </div>
+  <div class="detail-row">
+    <span class="detail-label">Bateau</span>
+    <span class="detail-value">🚢 <%= reservation.boatName %></span>
+  </div>
+  <div class="detail-row">
+    <span class="detail-label">Début</span>
+    <span class="detail-value"><%= new Date(reservation.startDate).toLocaleDateString('fr-FR') %></span>
+  </div>
+  <div class="detail-row">
+    <span class="detail-label">Fin</span>
+    <span class="detail-value"><%= new Date(reservation.endDate).toLocaleDateString('fr-FR') %></span>
+  </div>
+</div>
+
+<div class="detail-actions">
+  <a href="/catways/<%= catwayId %>/reservations/<%= reservation._id %>/edit" class="btn btn-warning">Modifier</a>
+  <form action="/catways/<%= catwayId %>/reservations/<%= reservation._id %>?_method=DELETE" method="POST" style="display:inline"
+    onsubmit="return confirm('Supprimer cette réservation ?')">
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

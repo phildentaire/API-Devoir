@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>🔐 Connexion</h2>
+    <p class="auth-subtitle">Accès réservé au personnel de la capitainerie</p>
+
+    <form action="/login" method="POST" class="form">
+      <div class="form-group">
+        <label for="email">Adresse email</label>
+        <input type="email" id="email" name="email" placeholder="admin@port-russell.fr" required />
+      </div>
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required />
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Se connecter</button>
+    </form>
+
+    <div class="auth-footer">
+      <a href="/docs">📚 Voir la documentation API</a>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
